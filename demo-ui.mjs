@@ -19,3 +19,6 @@ import {regressionSuite,INVOICE_FIXTURES,invoiceQA} from "./demo-core.mjs";
 bind("regression",()=>regressionSuite(val("regression-case")));
 function invoicePreview(){el("invoice-input").textContent=INVOICE_FIXTURES[val("invoice-case")];}
 el("invoice-case").addEventListener("change",invoicePreview);invoicePreview();bind("invoice",()=>invoiceQA(INVOICE_FIXTURES[val("invoice-case")]));
+
+import {runContract} from "./demo-core.mjs";
+bind("contract",()=>runContract());

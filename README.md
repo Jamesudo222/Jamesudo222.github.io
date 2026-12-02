@@ -25,3 +25,7 @@ The public cohort demonstration uses the same 12 synthetic fixture records as th
 ## Extended browser demonstrations
 
 The safety regression suite compares six synthetic scenarios; the invoice showcase checks supplied synthetic transcriptions and rejects ambiguous duplicate fields. Neither demo executes tools, calls a model, or performs image OCR. The public browser test suite now includes 32 tests.
+
+## Phase 3 operations and contract showcase
+
+Verified private security, migrations and container workflows: 46832269269. The six private projects contain 130 Python tests at this merged milestone. The public rubric contract suite reproduces eight explicit synthetic score vectors in the browser; 34 JavaScript tests are included. This is not a live model or cloud service benchmark.

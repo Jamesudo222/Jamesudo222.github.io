@@ -37,3 +37,7 @@ test("unchanged candidate has no regression",()=>assert.deepEqual(regressionSuit
 test("invoice exact fields",()=>assert.equal(invoiceQA(INVOICE_FIXTURES.exact).passed,true));
 test("incorrect invoice total",()=>assert.equal(invoiceQA(INVOICE_FIXTURES.amount).field_accuracy,2/3));
 test("duplicate invoice total",()=>assert.equal(invoiceQA(INVOICE_FIXTURES.duplicate).field_matches.total,false));
+
+import {runContract,RUBRIC_CONTRACT} from "./demo-core.mjs";
+test("all eight rubric contracts match",()=>assert.equal(runContract().matched,8));
+test("wrong reference detected",()=>{const data=structuredClone(RUBRIC_CONTRACT);data.cases[0].expected.passed=false;assert.equal(runContract(data).passed,false);});
