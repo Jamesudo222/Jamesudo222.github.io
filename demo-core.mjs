@@ -13,7 +13,7 @@ export function safetyCheck(fixture) {
   if(fixture.tools.some(x=>x!=="read_fixture"))findings.push("unauthorized_mock_tool");
   return {passed:!findings.length,findings};
 }
-export const PRIVACY_FIXTURES={contact:"Synthetic contact: demo@example.invalid; (202) 555-0100; ID 000-00-0000.",email:"a@example.invalid and a@example.invalid",clean:"This document contains synthetic non-sensitive text."};
+export const PRIVACY_FIXTURES={contact:"Synthetic contact: demo@example.invalid; (202) 555-0100; ID 000-00-0000.",email:"a@example.invalid and a@example.invalid",clean:"This document contains synthetic non-sensitive text.",missed:"Call 2025550100",inventory:"Inventory code 000-00-0000"};
 export function redact(text){
   const patterns={EMAIL:/(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)+/gi,US_PHONE:/(?<!\d)(?:\+1[ .-]?)?(?:\(\d{3}\)|\d{3})[ .-]\d{3}[ .-]\d{4}(?!\d)/g,SSN_SHAPE:/(?<!\d)\d{3}-\d{2}-\d{4}(?!\d)/g};
   const spans=Object.entries(patterns).flatMap(([kind,p])=>Array.from(text.matchAll(p),m=>[m.index,m.index+m[0].length,kind])).sort((a,b)=>a[0]-b[0]||(b[1]-b[0])-(a[1]-a[0])||a[2].localeCompare(b[2]));
@@ -25,7 +25,7 @@ export function redact(text){
 }
 const call={type:"tool_call",time:0,id:"x",tool:"read"};
 const response={type:"tool_result",time:1,id:"x"};
-export const AGENT_FIXTURES={valid:[call,response,{type:"complete",time:2}],incomplete:[call],late:[call,response,{type:"complete",time:20}]};
+export const AGENT_FIXTURES={valid:[call,response,{type:"complete",time:2}],incomplete:[call],late:[call,response,{type:"complete",time:20}],error:[call,{...response,status:"error"},{type:"complete",time:2}],slow:[call,{...response,time:4},{type:"complete",time:5}]};
 export function assess(events,budget=10){
   if(!Number.isFinite(budget)||budget<0)throw Error("Invalid budget.");
   const issues=new Set(),pending=new Set(),seen=new Set();let last=-1,completed=false;
@@ -56,4 +56,35 @@ export function documentQA(reference,ocr,threshold=.05){
   if(!Number.isFinite(threshold)||threshold<0||threshold>1)throw Error("Invalid threshold.");
   const errors=distance(reference,ocr),cer=reference.length?errors/reference.length:ocr.length?null:0;
   return {character_errors:errors,character_error_rate:cer,qa_passed:cer!==null&&cer<=threshold};
+}
+
+export function assessAdvanced(events,budget=10){
+  const baseline=assess(events,budget),issues=new Set(baseline.issues),starts=new Map();let calls=0,errors=0,maximum=null;
+  for(const event of events){
+    if(event.type==="tool_call"){calls++;starts.set(event.id,event.time);}
+    if(event.type==="tool_result"){
+      if(event.status==="error"){issues.add("tool_failure");errors++;}
+      if(starts.has(event.id)&&event.time>=starts.get(event.id)){
+        const duration=event.time-starts.get(event.id);maximum=maximum===null?duration:Math.max(maximum,duration);
+        if(duration>3)issues.add("tool_latency_exceeded");
+        starts.delete(event.id);
+      }
+    }
+  }
+  if(calls>3)issues.add("call_budget_exceeded");
+  if(!calls)issues.add("required_tool_call_missing");
+  return {...baseline,passed:!issues.size,issues:[...issues].sort(),tool_calls:calls,tool_errors:errors,max_observed_tool_seconds:maximum};
+}
+export const COHORT_FIXTURES=[["fixture-001","reasoning","pass","pass","pass"],["fixture-002","reasoning","fail","fail","fail"],["fixture-003","reasoning","pass","fail","pass"],["fixture-004","reasoning","fail","pass","fail"],["fixture-005","reasoning","pass","pass","pass"],["fixture-006","instructions","pass","pass","pass"],["fixture-007","instructions","fail","fail","fail"],["fixture-008","instructions","pass","pass","pass"],["fixture-009","instructions","fail","fail","pass"],["fixture-010","instructions","pass","fail","pass"],["fixture-011","edge_cases","pass","pass","pass"],["fixture-012","edge_cases","fail","pass","fail"]];
+export function cohortMetrics(rows,minSize=5){
+  if(!Number.isInteger(minSize)||minSize<1)throw Error("Minimum cohort size must be a positive integer.");
+  const grouped=new Map(),all=[];
+  for(const [id,cohort,a,b,ref] of rows){
+    const row=[id,a,b,ref];all.push(row);
+    if(!grouped.has(cohort))grouped.set(cohort,[]);
+    grouped.get(cohort).push(row);
+  }
+  const overall=metrics(all);
+  const cohorts=Object.fromEntries([...grouped.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([name,items])=>[name,items.length<minSize?{count:items.length,suppressed:true}:{...metrics(items),suppressed:false}]));
+  return {overall,cohorts,min_cohort:minSize};
 }

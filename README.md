@@ -17,3 +17,7 @@ The private LLM evaluation service CI run 46825312982 passed on Python 3.11 and 
 ## Deployment
 
 GitHub Pages, main branch, root folder. No secrets or real employer data are included. The public demonstrations and case studies are available without GitHub authentication; private backend repositories remain private.
+
+## Phase 2 follow-up
+
+The public cohort demonstration uses the same 12 synthetic fixture records as the tested private analytics workflow. Privacy examples include a deliberate false negative and false positive. Agent examples include failed results and tool latency. Private companion CI run 46829226750 passed; 92 Python tests are included across all six private projects. The public JavaScript suite now includes 26 tests. All examples remain synthetic and browser-only.

@@ -19,3 +19,13 @@ test("undefined kappa",()=>assert.equal(metrics(QUALITY_FIXTURES.degenerate).kap
 test("OCR typo",()=>assert.equal(documentQA(...DOCUMENT_FIXTURES.typo).character_errors,1));
 test("OCR exact",()=>assert.equal(documentQA(...DOCUMENT_FIXTURES.exact).qa_passed,true));
 test("strict OCR threshold",()=>assert.equal(documentQA(...DOCUMENT_FIXTURES.typo,0).qa_passed,false));
+
+import {assessAdvanced,COHORT_FIXTURES,cohortMetrics} from "./demo-core.mjs";
+test("privacy missed formatting fixture",()=>assert.deepEqual(redact(PRIVACY_FIXTURES.missed).counts,{}));
+test("privacy context false positive",()=>assert.equal(redact(PRIVACY_FIXTURES.inventory).counts.SSN_SHAPE,1));
+test("failed tool result",()=>assert.deepEqual(assessAdvanced(AGENT_FIXTURES.error).issues,["tool_failure"]));
+test("slow tool",()=>assert.deepEqual(assessAdvanced(AGENT_FIXTURES.slow).issues,["tool_latency_exceeded"]));
+test("cohort fixture count",()=>assert.equal(cohortMetrics(COHORT_FIXTURES).overall.count,12));
+test("small cohort suppressed",()=>assert.deepEqual(cohortMetrics(COHORT_FIXTURES).cohorts.edge_cases,{count:2,suppressed:true}));
+test("cohort threshold adjustment",()=>assert.equal(cohortMetrics(COHORT_FIXTURES,1).cohorts.edge_cases.suppressed,false));
+test("invalid cohort threshold rejected",()=>assert.throws(()=>cohortMetrics(COHORT_FIXTURES,0)));
