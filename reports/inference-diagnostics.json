@@ -1,0 +1,131 @@
+{
+  "experiment": "local_inference_diagnostics_v1",
+  "model": "google/flan-t5-small",
+  "revision": "e66514951879c720e656fa5ffb5e52f5ba452c9e",
+  "seed": 42,
+  "gsm8k_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+  "gsm8k_ids": [
+    "gsm8k-test-0051",
+    "gsm8k-test-0061",
+    "gsm8k-test-0065",
+    "gsm8k-test-0178",
+    "gsm8k-test-0191",
+    "gsm8k-test-0209",
+    "gsm8k-test-0228",
+    "gsm8k-test-0285",
+    "gsm8k-test-0447",
+    "gsm8k-test-0457",
+    "gsm8k-test-0501",
+    "gsm8k-test-0563",
+    "gsm8k-test-0864",
+    "gsm8k-test-1116",
+    "gsm8k-test-1209",
+    "gsm8k-test-1309"
+  ],
+  "synthetic_fixture_sha256": "013f8959ca99106f054a8ef85cad5765e6f89d0af39ebfa6bad7d080d2f43e99",
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "sentencepiece": "0.2.3",
+    "safetensors": "0.8.0"
+  },
+  "templates": {
+    "direct": "{question}",
+    "constrained": "Answer the following question. Return only the requested answer, without explanation.\n{question}"
+  },
+  "strict_results": {
+    "variants": {
+      "direct": {
+        "cases": 28,
+        "correct": 1,
+        "accuracy": 0.03571428571428571,
+        "domains": {
+          "math": {
+            "cases": 16,
+            "correct": 0
+          },
+          "factual": {
+            "cases": 6,
+            "correct": 0
+          },
+          "instruction": {
+            "cases": 6,
+            "correct": 1
+          }
+        }
+      },
+      "constrained": {
+        "cases": 28,
+        "correct": 2,
+        "accuracy": 0.07142857142857142,
+        "domains": {
+          "math": {
+            "cases": 16,
+            "correct": 0
+          },
+          "factual": {
+            "cases": 6,
+            "correct": 0
+          },
+          "instruction": {
+            "cases": 6,
+            "correct": 2
+          }
+        }
+      }
+    },
+    "paired": {
+      "both_correct": 1,
+      "direct_only": 0,
+      "constrained_only": 1,
+      "both_wrong": 26
+    }
+  },
+  "diagnostic_counts": {
+    "direct": {
+      "math": {
+        "correct": 0,
+        "empty": 0,
+        "format_only": 0,
+        "other_mismatch": 16
+      },
+      "factual": {
+        "correct": 0,
+        "empty": 1,
+        "format_only": 0,
+        "other_mismatch": 5
+      },
+      "instruction": {
+        "correct": 1,
+        "empty": 0,
+        "format_only": 0,
+        "other_mismatch": 5
+      }
+    },
+    "constrained": {
+      "math": {
+        "correct": 0,
+        "empty": 0,
+        "format_only": 0,
+        "other_mismatch": 16
+      },
+      "factual": {
+        "correct": 0,
+        "empty": 1,
+        "format_only": 1,
+        "other_mismatch": 4
+      },
+      "instruction": {
+        "correct": 2,
+        "empty": 0,
+        "format_only": 0,
+        "other_mismatch": 4
+      }
+    }
+  },
+  "provenance": {
+    "ci_run": 46841798962,
+    "verified_date": "2026-12-02",
+    "note": "Aggregate diagnostic categories; no raw generated examples."
+  }
+}
