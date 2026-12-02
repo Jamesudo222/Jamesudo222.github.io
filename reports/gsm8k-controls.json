@@ -1,0 +1,38 @@
+{
+  "dataset": "GSM8K test",
+  "sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+  "mode": "constant_0_vs_constant_1_not_models",
+  "cases": 1319,
+  "a": {
+    "correct": 0,
+    "accuracy": 0,
+    "invalid": 0,
+    "wilson_95": [
+      0,
+      0.002903944985303654
+    ]
+  },
+  "b": {
+    "correct": 15,
+    "accuracy": 0.011372251705837756,
+    "invalid": 0,
+    "wilson_95": [
+      0.006903734704795245,
+      0.018678664905558365
+    ]
+  },
+  "paired": {
+    "both_correct": 0,
+    "a_only": 0,
+    "b_only": 15,
+    "both_wrong": 1304
+  },
+  "accuracy_delta_b_minus_a": 0.011372251705837756,
+  "mcnemar_exact_p": 0.00006103515625,
+  "provenance": {
+    "dataset_url": "https://github.com/openai/grade-school-math",
+    "ci_run": 46834802551,
+    "verified_date": "2026-12-02",
+    "note": "Constant-answer controls, not language models."
+  }
+}

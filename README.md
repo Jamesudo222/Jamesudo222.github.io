@@ -29,3 +29,7 @@ The safety regression suite compares six synthetic scenarios; the invoice showca
 ## Phase 3 operations and contract showcase
 
 Verified private security, migrations and container workflows: 46832269269. The six private projects contain 130 Python tests at this merged milestone. The public rubric contract suite reproduces eight explicit synthetic score vectors in the browser; 34 JavaScript tests are included. This is not a live model or cloud service benchmark.
+
+## External benchmark evidence
+
+The public site publishes the aggregate GSM8K constant-control report from successful private workflow 46834802551. Full split: 1,319 questions, checksum verified. Constant 0: 0 correct; constant 1: 15 correct. No model calls or dataset text published. See reports/gsm8k-controls.json.
