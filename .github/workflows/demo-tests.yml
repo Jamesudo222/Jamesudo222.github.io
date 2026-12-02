@@ -13,3 +13,14 @@ jobs:
       - run: node --check demo-core.mjs
       - run: node --check demo-ui.mjs
       - run: node --test demo.test.mjs site.test.mjs
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python -m http.server 8000 --bind 127.0.0.1 >/tmp/portfolio-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8000/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node browser.test.mjs

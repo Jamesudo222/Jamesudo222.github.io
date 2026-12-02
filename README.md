@@ -36,4 +36,4 @@ The public site publishes the aggregate GSM8K constant-control report from succe
 
 ## Site navigation
 
-index.html is the concise professional profile; projects.html retains all six interactive demonstrations, case studies, verification and aggregate reports. home.css styles the profile separately. Legacy technical fragment links redirect to the projects page; the homepage Projects section provides a visible link for previously shared #projects URLs. Run node --test demo.test.mjs site.test.mjs to verify the public project logic and site structure.
+The dark navy professional profile is index.html. projects.html is a concise directory only; each of its six cards links to a dedicated demo-*.html page. The evaluation demo retains the external benchmark and staging architecture, and verification.html preserves development evidence. Legacy homepage project fragments redirect to dedicated demos, while directory card anchors remain usable. Browser-only demos require no backend credentials. Run node --test demo.test.mjs site.test.mjs for logic and structure; CI also performs Chromium desktop and mobile interaction checks.
