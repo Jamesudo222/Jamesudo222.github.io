@@ -21,3 +21,7 @@ GitHub Pages, main branch, root folder. No secrets or real employer data are inc
 ## Phase 2 follow-up
 
 The public cohort demonstration uses the same 12 synthetic fixture records as the tested private analytics workflow. Privacy examples include a deliberate false negative and false positive. Agent examples include failed results and tool latency. Private companion CI run 46829226750 passed; 92 Python tests are included across all six private projects. The public JavaScript suite now includes 26 tests. All examples remain synthetic and browser-only.
+
+## Extended browser demonstrations
+
+The safety regression suite compares six synthetic scenarios; the invoice showcase checks supplied synthetic transcriptions and rejects ambiguous duplicate fields. Neither demo executes tools, calls a model, or performs image OCR. The public browser test suite now includes 32 tests.

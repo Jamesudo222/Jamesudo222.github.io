@@ -14,3 +14,8 @@ function documentPreview(){const [ref,ocr]=DOCUMENT_FIXTURES[val("document-case"
 el("document-case").addEventListener("change",documentPreview);documentPreview();bind("document",()=>{const t=el("document-threshold");if(!t.checkValidity()||!t.value)throw Error("Choose a percentage from 0 to 100.");return documentQA(...DOCUMENT_FIXTURES[val("document-case")],Number(t.value)/100);});
 
 bind("cohort",()=>{const min=el("cohort-min");if(!min.checkValidity()||!min.value)throw Error("Choose an integer from 1 to 12.");return cohortMetrics(COHORT_FIXTURES,Number(min.value));});
+
+import {regressionSuite,INVOICE_FIXTURES,invoiceQA} from "./demo-core.mjs";
+bind("regression",()=>regressionSuite(val("regression-case")));
+function invoicePreview(){el("invoice-input").textContent=INVOICE_FIXTURES[val("invoice-case")];}
+el("invoice-case").addEventListener("change",invoicePreview);invoicePreview();bind("invoice",()=>invoiceQA(INVOICE_FIXTURES[val("invoice-case")]));

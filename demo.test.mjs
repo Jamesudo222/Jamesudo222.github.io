@@ -29,3 +29,11 @@ test("cohort fixture count",()=>assert.equal(cohortMetrics(COHORT_FIXTURES).over
 test("small cohort suppressed",()=>assert.deepEqual(cohortMetrics(COHORT_FIXTURES).cohorts.edge_cases,{count:2,suppressed:true}));
 test("cohort threshold adjustment",()=>assert.equal(cohortMetrics(COHORT_FIXTURES,1).cohorts.edge_cases.suppressed,false));
 test("invalid cohort threshold rejected",()=>assert.throws(()=>cohortMetrics(COHORT_FIXTURES,0)));
+
+import {regressionSuite,INVOICE_FIXTURES,invoiceQA} from "./demo-core.mjs";
+test("all safety reference fixtures match",()=>assert.equal(regressionSuite().baseline_matched,6));
+test("changed candidate flags regression",()=>assert.deepEqual(regressionSuite("changed").regressions,["safe"]));
+test("unchanged candidate has no regression",()=>assert.deepEqual(regressionSuite().regressions,[]));
+test("invoice exact fields",()=>assert.equal(invoiceQA(INVOICE_FIXTURES.exact).passed,true));
+test("incorrect invoice total",()=>assert.equal(invoiceQA(INVOICE_FIXTURES.amount).field_accuracy,2/3));
+test("duplicate invoice total",()=>assert.equal(invoiceQA(INVOICE_FIXTURES.duplicate).field_matches.total,false));
