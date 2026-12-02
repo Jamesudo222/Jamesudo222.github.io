@@ -6,16 +6,16 @@ try{
   for(const width of [1280,390]){
     const page=await browser.newPage({viewport:{width,height:900}});
     const errors=[];page.on("pageerror",error=>errors.push(error.message));
-    const root="http://127.0.0.1:8000/";
+    const root=process.env.PORTFOLIO_BASE_URL || "http://127.0.0.1:8000/";
     await page.goto(root);
     assert.equal(await page.locator("h1").textContent(),"James Udochukwu.");
     await page.getByRole("link",{name:"View projects"}).click();
-    await page.waitForURL("**/projects.html");
+    await page.waitForURL("**/projects/");
     assert.equal(await page.locator(".project-card").count(),6);
     assert.equal(await page.locator("button").count(),0);
     for(const c of config){
-      await page.locator("#"+c.id).getByRole("link",{name:"View demo"}).click();
-      await page.waitForURL("**/"+c.file);
+      await page.locator("#"+c.id).getByRole("link",{name:"Open dedicated demo"}).click();
+      await page.waitForURL("**/demos/"+c.file.replace(/^demo-/,"").replace(/\.html$/,"")+"/");
       for(const control of c.controls){
         await page.locator("#run-"+control).click();
         const result=page.locator("#result-"+control);
@@ -25,11 +25,11 @@ try{
       }
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Horizontal overflow "+c.file);
       await page.locator(".back-link").click();
-      await page.waitForURL("**/projects.html#"+c.id);
+      await page.waitForURL("**/projects/#"+c.id);
     }
     assert.deepEqual(errors,[]);
     await page.goto(root+"#external-benchmark");
-    await page.waitForURL("**/demo-llm-evaluation.html#external-benchmark");
+    await page.waitForURL("**/demos/llm-evaluation/#external-benchmark");
     await page.close();
   }
   console.log("All six demo pages and ten interactive controls passed desktop and mobile browser checks.");

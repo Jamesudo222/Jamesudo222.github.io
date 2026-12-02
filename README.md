@@ -37,3 +37,7 @@ The public site publishes the aggregate GSM8K constant-control report from succe
 ## Site navigation
 
 The dark navy professional profile is index.html. projects.html is a concise directory only; each of its six cards links to a dedicated demo-*.html page. The evaluation demo retains the external benchmark and staging architecture, and verification.html preserves development evidence. Legacy homepage project fragments redirect to dedicated demos, while directory card anchors remain usable. Browser-only demos require no backend credentials. Run node --test demo.test.mjs site.test.mjs for logic and structure; CI also performs Chromium desktop and mobile interaction checks.
+
+## Canonical recruiter URLs
+
+The project directory is at /projects/ and each demonstration is at /demos/<project-slug>/. The previous .html URLs remain compatible copies. The homepage links directly to the new directory. Static assets carry a version query to avoid loading old styles or scripts. CI checks independent demo controls, browser navigation and public HTTP responses after deployment.
