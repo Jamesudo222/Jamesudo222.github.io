@@ -33,3 +33,7 @@ Verified private security, migrations and container workflows: 46832269269. The 
 ## External benchmark evidence
 
 The public site publishes the aggregate GSM8K constant-control report from successful private workflow 46834802551. Full split: 1,319 questions, checksum verified. Constant 0: 0 correct; constant 1: 15 correct. No model calls or dataset text published. See reports/gsm8k-controls.json.
+
+## Site navigation
+
+index.html is the concise professional profile; projects.html retains all six interactive demonstrations, case studies, verification and aggregate reports. home.css styles the profile separately. Legacy technical fragment links redirect to the projects page; the homepage Projects section provides a visible link for previously shared #projects URLs. Run node --test demo.test.mjs site.test.mjs to verify the public project logic and site structure.
