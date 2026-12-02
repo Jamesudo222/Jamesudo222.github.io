@@ -1,0 +1,49 @@
+{
+  "verified_at": "2026-12-02T09:57:32Z",
+  "environment": "Render free staging",
+  "deployment_commit": "99230f4b35d3bf64be232e1759f9a185ca2b1658",
+  "workflow_run": "https://github.com/Jamesudo222/Jamesudo222.github.io/actions/runs/46856230759",
+  "checks": [
+    {
+      "path": "/health",
+      "http_status": 200,
+      "expected_body_verified": true,
+      "security_headers_verified": true
+    },
+    {
+      "path": "/ready",
+      "http_status": 200,
+      "expected_body_verified": true,
+      "security_headers_verified": true
+    },
+    {
+      "path": "/v1/summary",
+      "http_status": 401,
+      "expected_body_verified": true,
+      "security_headers_verified": true
+    },
+    {
+      "path": "/v1/metrics",
+      "http_status": 401,
+      "expected_body_verified": true,
+      "security_headers_verified": true
+    },
+    {
+      "path": "/docs",
+      "http_status": 404,
+      "expected_body_verified": false,
+      "security_headers_verified": true
+    },
+    {
+      "path": "/openapi.json",
+      "http_status": 404,
+      "expected_body_verified": false,
+      "security_headers_verified": true
+    }
+  ],
+  "limitations": [
+    "No authenticated live reads or writes tested by this workflow.",
+    "No production security certification or hosted model inference.",
+    "Free service may sleep; free database expires January 1, 2027."
+  ]
+}
